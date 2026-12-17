@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cthfxw3q6law8" path="res://scenes/explosion.tscn" id="2_5uy6h"]
 [ext_resource type="AudioStream" uid="uid://db3dpo0xrlr8l" path="res://audio/hitHurt (1).wav" id="3_c4w8v"]
 [ext_resource type="AudioStream" uid="uid://c8f2ai3o6ve4c" path="res://audio/random.wav" id="4_xwavj"]
+[ext_resource type="Texture2D" uid="uid://cnjmswu84w1ye" path="res://art/characters/ship_enemy_green.png.png" id="5_c4w8v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o5qli"]
 radius = 16.0
@@ -16,8 +17,14 @@ hit_sound = ExtResource("3_c4w8v")
 death_sound = ExtResource("4_xwavj")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=717114032]
+visible = false
 color = Color(0.93333334, 0.023529412, 0, 1)
 polygon = PackedVector2Array(-15, -15, 20, 0, -15, 15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797803045]
 shape = SubResource("CircleShape2D_o5qli")
+
+[node name="ShipSprite" type="Sprite2D" parent="." unique_id=1555256336]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_c4w8v")

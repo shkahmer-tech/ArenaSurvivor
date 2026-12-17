@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6jpxjtxvnvnv"]
 
 [ext_resource type="Script" uid="uid://c54uw0n5fmbgt" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://bd77nul4gsidi" path="res://art/backgrounds/menu_background.png" id="2_ekxnf"]
 
 [node name="MainMenu" type="Control" unique_id=590646255]
 layout_mode = 3
@@ -11,14 +12,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=580559360]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=40912030]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.21176471, 0.15686275, 1, 1)
+texture = ExtResource("2_ekxnf")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=461631271]
 layout_mode = 1

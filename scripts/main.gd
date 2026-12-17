@@ -33,6 +33,7 @@ func _spawn_enemy() -> void:
 	var angle := randf() * TAU
 	var enemy := _pick_enemy().instantiate()
 	enemy.position = player.global_position + Vector2.RIGHT.rotated(angle) * spawn_distance
+	enemy.position = enemy.position.clamp(Vector2(-1136, -1136), Vector2(1136, 1136))
 	add_child(enemy)
 	spawn_timer.wait_time = max(min_spawn_time, spawn_timer.wait_time * 0.98)
 

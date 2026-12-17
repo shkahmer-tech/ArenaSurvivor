@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cy1058ypqryio"]
+
+[ext_resource type="Script" uid="uid://cf67ufmd5p5ib" path="res://scripts/health_pickup.gd" id="1_3p6mu"]
+[ext_resource type="Texture2D" uid="uid://bpl37l8pqhouj" path="res://art/items/health_herb.png" id="1_ciapp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stttn"]
+radius = 20.0
+
+[node name="HealthPickup" type="Area2D" unique_id=1296865989]
+collision_layer = 128
+script = ExtResource("1_3p6mu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1114620950]
+texture = ExtResource("1_ciapp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=894009758]
+shape = SubResource("CircleShape2D_stttn")

@@ -2,23 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://lwr8mjpctrrw" path="res://scenes/enemy.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://c6rinb1aelkx6" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://b54lgc754mhnx" path="res://icon.svg" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://bgtrl2ad6bsw4" path="res://scripts/main.gd" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dy25yishtq6uq" path="res://scenes/runner.tscn" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://bbro0gbmbrsto" path="res://scenes/tank.tscn" id="4_85g3d"]
 [ext_resource type="PackedScene" uid="uid://byldrrb70cl2i" path="res://scenes/ui.tscn" id="5_tbgi4"]
 [ext_resource type="AudioStream" uid="uid://c7gkmqemsop4s" path="res://audio/battleThemeA.mp3" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://dli83g4qw0xm5" path="res://scripts/arena.gd" id="9_85g3d"]
 
 [node name="Main" type="Node2D" unique_id=570844063]
 script = ExtResource("3_sugp2")
 enemy_scenes = Array[PackedScene]([ExtResource("1_0wfyh"), ExtResource("3_tipki"), ExtResource("4_85g3d")])
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=639169545]
-z_index = -1
-position = Vector2(-26, -1)
-texture = ExtResource("1_sugp2")
-region_enabled = true
-region_rect = Rect2(-2000, -2000, 4000, 4000)
 
 [node name="Player" parent="." unique_id=1456662301 instance=ExtResource("1_o5qli")]
 position = Vector2(1, -3)
@@ -33,3 +26,6 @@ autostart = true
 stream = ExtResource("6_tefeu")
 volume_db = -12.0
 autoplay = true
+
+[node name="Tiles" type="Node2D" parent="." unique_id=421213455]
+script = ExtResource("9_85g3d")

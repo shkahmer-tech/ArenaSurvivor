@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+const PICKUP_SCENE := preload("res://scenes/health_pickup.tscn")
 @export var speed := 120.0
 @export var max_health := 30
 @export var contact_damage := 10
@@ -23,6 +23,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity = global_position.direction_to(player.global_position) * speed
 	move_and_slide()
+	position = position.clamp(Vector2(-1136, -1136), Vector2(1136, 1136))
 	look_at(player.global_position)
 
 	damage_cooldown -= delta
@@ -48,4 +49,16 @@ func die() -> void:
 		var fx := explosion_scene.instantiate()
 		fx.position = global_position
 		get_parent().add_child(fx)
+	_try_drop_pickup()
 	queue_free()
+
+func _try_drop_pickup() -> void:
+	var chance := 0.1
+	if points >= 30:
+		chance = 0.5
+	elif points >= 15:
+		chance = 0.15
+	if randf() < chance:
+		var pickup := PICKUP_SCENE.instantiate()
+		pickup.position = global_position
+		get_parent().call_deferred("add_child", pickup)

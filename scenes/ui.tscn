@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byldrrb70cl2i"]
 
 [ext_resource type="Script" uid="uid://dec8pcmgj8g7w" path="res://scripts/ui.gd" id="1_nt7q6"]
+[ext_resource type="Script" uid="uid://cxmvvjf3t56mr" path="res://scripts/touch_controls.gd" id="2_x4jx1"]
 
 [node name="UI" type="CanvasLayer" unique_id=1442541976]
 process_mode = 3
@@ -81,3 +82,10 @@ text = "Resume"
 [node name="MenuButton" type="Button" parent="PausePanel/VBoxContainer" unique_id=818452329]
 layout_mode = 2
 text = "Main Menu"
+
+[node name="TouchControls" type="Control" parent="." unique_id=32078516]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_x4jx1")
